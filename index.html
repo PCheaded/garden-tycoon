@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сад-тайкун — прототип 2.0</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="game-wrapper">
+    <!-- Верхняя панель -->
+    <header class="top-bar">
+        <div class="logo">🌱 Сад-Тайкун</div>
+        <div class="stats-bar">
+            <span class="stat"><span class="icon">🪙</span> <b id="moneyDisplay">0</b></span>
+            <span class="stat"><span class="icon">💧</span> <b id="waterDisplay">0</b></span>
+            <span class="stat"><span class="icon">🏡</span> Ур. <b id="levelDisplay">1</b></span>
+        </div>
+    </header>
+
+    <!-- Основная сцена: небо, трава, грядки -->
+    <main class="scene" id="scene">
+        <!-- Небо -->
+        <div class="sky"></div>
+        <!-- Грядки создаются в JS внутри .garden-grid -->
+        <div class="garden-grid" id="gardenGrid"></div>
+        <!-- Лейка (drag & drop) -->
+        <div class="watering-can" id="wateringCan" draggable="true" title="Перетащите лейку на грядку">
+            <span>🚿</span>
+        </div>
+        <!-- Анимация воды -->
+        <div class="water-splash" id="waterSplash"></div>
+    </main>
+
+    <!-- Нижняя панель: магазин, задания -->
+    <footer class="bottom-panel">
+        <div class="shop-panel">
+            <div class="shop-header">
+                <span>🛒 Магазин семян</span>
+                <span class="timer">Обновление через: <b id="shopTimer">03:00</b></span>
+            </div>
+            <div class="shop-slots" id="shopSlots"></div>
+        </div>
+
+        <div class="side-panel">
+            <div class="tasks-panel">
+                <div class="panel-title">📋 Ежедневные задания</div>
+                <ul class="task-list" id="taskList"></ul>
+            </div>
+            <div class="stats-panel">
+                <div class="panel-title">📊 Статистика</div>
+                <div class="stats-grid">
+                    <div>Посажено: <b id="statPlanted">0</b></div>
+                    <div>Собрано: <b id="statHarvested">0</b></div>
+                    <div>Полито: <b id="statWatered">0</b></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- Уведомление -->
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
