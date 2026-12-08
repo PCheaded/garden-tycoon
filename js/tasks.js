@@ -1,5 +1,4 @@
 const Tasks = {
-    // Проверка и обновление прогресса заданий
     updateProgress(state, type, amount = 1) {
         let changed = false;
         
@@ -10,7 +9,6 @@ const Tasks = {
                     state.tasks[task.id] = Math.min(task.target, current + amount);
                     changed = true;
                     
-                    // Если задание только что выполнено — даём награду
                     if (state.tasks[task.id] >= task.target && current < task.target) {
                         state.money += task.reward;
                         UI.showToast(`🎉 Задание выполнено! +${task.reward} 🪙`);
@@ -22,7 +20,6 @@ const Tasks = {
         return changed;
     },
 
-    // Сброс заданий (вызывается в начале нового дня)
     reset(state) {
         state.tasks = {};
         DAILY_TASKS.forEach(task => {
@@ -31,7 +28,6 @@ const Tasks = {
         state.lastTaskReset = Date.now();
     },
 
-    // Проверка, нужно ли сбросить задания
     checkReset(state) {
         const now = Date.now();
         const oneDay = 24 * 60 * 60 * 1000;

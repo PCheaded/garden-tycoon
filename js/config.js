@@ -1,4 +1,4 @@
-// Данные о растениях (20+ штук)
+// Данные о растениях (22 штуки)
 const PLANTS = [
     { id: 'tomato', name: 'Томат', icon: '🍅', price: 10, sell: 18, growTime: 10, xp: 5 },
     { id: 'cucumber', name: 'Огурец', icon: '🥒', price: 15, sell: 25, growTime: 14, xp: 8 },
@@ -31,12 +31,23 @@ const DAILY_TASKS = [
     { id: 'harvest10', text: 'Собрать 10 урожаев', target: 10, type: 'harvested', reward: 50 }
 ];
 
-// Настройки магазина
+// Достижения
+const ACHIEVEMENTS = [
+    { id: 'first_plant', icon: '🌱', name: 'Первый росток', desc: 'Посадите первое растение', condition: s => s.stats.planted >= 1 },
+    { id: 'first_harvest', icon: '🧺', name: 'Первый урожай', desc: 'Соберите первый урожай', condition: s => s.stats.harvested >= 1 },
+    { id: 'plant_10', icon: '🌿', name: 'Садовод', desc: 'Посадите 10 растений', condition: s => s.stats.planted >= 10 },
+    { id: 'harvest_20', icon: '🌾', name: 'Урожайный', desc: 'Соберите 20 урожаев', condition: s => s.stats.harvested >= 20 },
+    { id: 'water_10', icon: '💧', name: 'Водолей', desc: 'Полейте 10 растений', condition: s => s.stats.watered >= 10 },
+    { id: 'money_500', icon: '💰', name: 'Богач', desc: 'Накопите 500 монет', condition: s => s.money >= 500 },
+    { id: 'multi_3', icon: '🌳', name: 'Мультисад', desc: 'Посадите 3 растения на одной грядке', condition: s => s.stats.maxMulti >= 3 },
+    { id: 'level_5', icon: '⭐', name: 'Пятый уровень', desc: 'Достигните 5 уровня', condition: s => s.level >= 5 }
+];
+
 const SHOP_CONFIG = {
-    refreshTime: 180, // секунд (3 минуты)
+    refreshTime: 180,
     slots: 3
 };
 
-// Константы
-const SAVE_KEY = 'garden_tycoon_save_v2';
-const MAX_PLOTS = 8; // всего грядок
+const SAVE_KEY = 'garden_tycoon_zen_v3';
+const MAX_PLOTS = 8;
+const MAX_PLANTS_PER_PLOT = 3;
